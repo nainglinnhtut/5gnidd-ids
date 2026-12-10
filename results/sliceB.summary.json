@@ -1,0 +1,38 @@
+{
+  "input_files": [
+    "Encoded/Encoded_sliceB.csv"
+  ],
+  "model": "XGB_new",
+  "rows_sent": 20000,
+  "rows_scored": 19999,
+  "class_balance": {
+    "positives": 10724,
+    "negatives": 9275
+  },
+  "best_threshold": {
+    "threshold": 0.9999980926513672,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "tn": 9275.0,
+    "fp": 0.0,
+    "fn": 0.0,
+    "tp": 10724.0
+  },
+  "pr_auc": 1.0,
+  "roc_auc": 1.0,
+  "latency": {
+    "count": 19999,
+    "mean_ms": 27.264022880898914,
+    "p50_ms": 20.152500015683472,
+    "p95_ms": 33.37049996480345,
+    "p99_ms": 42.33116609044373
+  },
+  "artifacts": {
+    "per_row_csv": "results\\sliceB.csv",
+    "thresholds_csv": "results\\sliceB.thresholds.csv",
+    "pr_csv": "results\\sliceB.pr.csv",
+    "roc_csv": "results\\sliceB.roc.csv"
+  }
+}

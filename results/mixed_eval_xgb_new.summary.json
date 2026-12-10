@@ -1,0 +1,39 @@
+{
+  "input_files": [
+    "Encoded/benign_test.csv",
+    "BS1_each_attack_csv/BS1_each_attack_csv/SYNFlood1.csv"
+  ],
+  "model": "XGB_new",
+  "rows_sent": 10000,
+  "rows_scored": 10000,
+  "class_balance": {
+    "positives": 1741,
+    "negatives": 8259
+  },
+  "best_threshold": {
+    "threshold": 0.9999982118606567,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "tn": 8259.0,
+    "fp": 0.0,
+    "fn": 0.0,
+    "tp": 1741.0
+  },
+  "pr_auc": 1.0,
+  "roc_auc": 1.0,
+  "latency": {
+    "count": 10000,
+    "mean_ms": 45.39154174069408,
+    "p50_ms": 43.42205007560551,
+    "p95_ms": 61.894199933158234,
+    "p99_ms": 65.18194404547104
+  },
+  "artifacts": {
+    "per_row_csv": "results\\mixed_eval_xgb_new.csv",
+    "thresholds_csv": "results\\mixed_eval_xgb_new.thresholds.csv",
+    "pr_csv": "results\\mixed_eval_xgb_new.pr.csv",
+    "roc_csv": "results\\mixed_eval_xgb_new.roc.csv"
+  }
+}

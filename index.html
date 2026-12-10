@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Low-Resource AI – Demo</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial;margin:2rem;max-width:1100px}
+    .row{display:flex;gap:1rem;align-items:center;margin:.5rem 0}
+    input,select{padding:.4rem;border:1px solid #ccc;border-radius:6px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(280px,1fr));gap:.75rem}
+    .card{border:1px solid #eee;border-radius:10px;padding:1rem}
+    .muted{color:#666}
+    button{padding:.6rem 1rem;border:0;background:#0ea5e9;color:#fff;border-radius:8px;cursor:pointer}
+    pre{background:#0f172a;color:#e5e7eb;padding:1rem;border-radius:8px;overflow:auto;max-height:300px}
+  </style>
+</head>
+<body>
+  <h1>Low-Resource AI – Demo</h1>
+  <p class="muted">This UI pulls <code>/models</code> and <code>/schema/raw</code> and sends to <code>/predict</code>.</p>
+
+  <div class="row">
+    <label>Model: <select id="model"></select></label>
+    <button id="predictBtn">Predict</button>
+  </div>
+
+  <div id="fields" class="grid"></div>
+
+  <h3>Response</h3>
+  <pre id="out"></pre>
+
+<script>
+const out = document.getElementById('out');
+const fieldsDiv = document.getElementById('fields');
+const modelSel = document.getElementById('model');
+const btn = document.getElementById('predictBtn');
+
+let RAW_SCHEMA = null;
+
+// build an input control for each feature
+function makeField(name, meta){
+  const card = document.createElement('div'); card.className='card';
+  const label = document.createElement('div'); label.innerHTML = `<b>${name}</b> <span class="muted">(${meta.type})</span>`;
+  card.appendChild(label);
+
+  let ctrl;
+  if (meta.type === 'category' && meta.choices?.length){
+    ctrl = document.createElement('select');
+    for (const c of meta.choices){
+      const opt = document.createElement('option'); opt.value=c; opt.textContent=c; ctrl.appendChild(opt);
+    }
+  } else {
+    ctrl = document.createElement('input');
+    ctrl.type = 'number';
+    ctrl.step = 'any';
+    if (typeof meta.default !== 'undefined') ctrl.value = meta.default;
+    else ctrl.value = 0;
+  }
+  ctrl.dataset.name = name;
+  card.appendChild(ctrl);
+  return card;
+}
+
+async function init(){
+  const models = await fetch('/models').then(r=>r.json());
+  modelSel.innerHTML='';
+  for (const m of models){ const o=document.createElement('option'); o.value=m; o.textContent=m; modelSel.appendChild(o); }
+
+  RAW_SCHEMA = await fetch('/schema/raw').then(r=>r.json()); // {features:{name:{type,choices?,default?}}}
+  fieldsDiv.innerHTML='';
+  Object.entries(RAW_SCHEMA.features).forEach(([name, meta])=>{
+    fieldsDiv.appendChild(makeField(name, meta));
+  });
+}
+
+btn.onclick = async ()=>{
+  const inputs = fieldsDiv.querySelectorAll('input,select');
+  const payload = { model_name: modelSel.value, features: {} };
+  inputs.forEach(el=>{
+    const k = el.dataset.name;
+    let v = el.value;
+    const meta = RAW_SCHEMA.features[k];
+    if (meta.type === 'number') v = Number(v);
+    payload.features[k] = v;
+  });
+  const res = await fetch('/predict', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+  out.textContent = JSON.stringify(await res.json(), null, 2);
+}
+
+init();
+</script>
+</body>
+</html>

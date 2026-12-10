@@ -1,0 +1,38 @@
+{
+  "input_files": [
+    "Encoded/Encoded.csv"
+  ],
+  "model": "LogReg",
+  "rows_sent": 50000,
+  "rows_scored": 49999,
+  "class_balance": {
+    "positives": 28540,
+    "negatives": 21459
+  },
+  "best_threshold": {
+    "threshold": 0.835919694331871,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "tn": 21459.0,
+    "fp": 0.0,
+    "fn": 0.0,
+    "tp": 28540.0
+  },
+  "pr_auc": 1.0,
+  "roc_auc": 1.0,
+  "latency": {
+    "count": 49999,
+    "mean_ms": 57.27753199442621,
+    "p50_ms": 43.35119994357228,
+    "p95_ms": 56.51733996346593,
+    "p99_ms": 67.86120396107434
+  },
+  "artifacts": {
+    "per_row_csv": "results\\encoded_replay_logreg_50k.csv",
+    "thresholds_csv": "results\\encoded_replay_logreg_50k.thresholds.csv",
+    "pr_csv": "results\\encoded_replay_logreg_50k.pr.csv",
+    "roc_csv": "results\\encoded_replay_logreg_50k.roc.csv"
+  }
+}

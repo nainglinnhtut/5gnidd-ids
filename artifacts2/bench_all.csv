@@ -1,0 +1,13 @@
+Model,Type,Features,Accuracy,F1_Weighted,Train_Time_s,Inference_ms_per_sample,Artifacts,Best_Config_JSON
+LogReg,ML,95,1.0,1.0,14.76,0.003,artifacts2/ml\LogReg.joblib,
+XGB,ML,95,1.0,1.0,49.62,0.006,artifacts2/ml\XGB.joblib,
+GBT,ML,95,1.0,1.0,58.96,0.012,artifacts2/ml\GBT.joblib,
+GRU_tiny,DL,108,1.0,1.0,370.59,0.017,artifacts2/dl/GRU_tiny.keras,
+ET,ML,95,1.0,1.0,506.62,0.025,artifacts2/ml\ET.joblib,
+RF,ML,95,1.0,1.0,984.33,0.01,artifacts2/ml\RF.joblib,
+FLAML_rf,AutoML,95,1.0,1.0,1245.19,0.004,artifacts2/automl/flaml_automl.joblib,"{""n_estimators"": 4, ""max_features"": 0.10036864716626814, ""max_leaves"": 23, ""criterion"": ""entropy""}"
+LinearSVM,ML,95,1.0,1.0,1697.67,0.003,artifacts2/ml\LinearSVM.joblib,
+MLP,DL,108,0.999992,0.999992,15.43,0.001,artifacts2/dl/MLP.keras,
+CNN1D,DL,108,0.999955,0.999955,22825.09,0.091,artifacts2/dl/CNN1D.keras,
+KNN,ML,95,0.99991,0.99991,10.96,4.808,artifacts2/ml\KNN.joblib,
+CNN1D_lite,DL,108,0.973834,0.973821,83.44,0.003,artifacts2/dl/CNN1D_lite.keras,

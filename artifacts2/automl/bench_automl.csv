@@ -1,0 +1,2 @@
+Model,Type,Features,Accuracy,F1_Weighted,Train_Time_s,Inference_ms_per_sample,Artifacts,Best_Config_JSON
+FLAML_rf,AutoML,95,1.0,1.0,1245.19,0.004,artifacts2/automl/flaml_automl.joblib,"{""n_estimators"": 4, ""max_features"": 0.10036864716626814, ""max_leaves"": 23, ""criterion"": ""entropy""}"

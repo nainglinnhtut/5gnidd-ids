@@ -1,0 +1,38 @@
+{
+  "input_files": [
+    "Encoded/benign_test.csv"
+  ],
+  "model": "LogReg",
+  "rows_sent": 20000,
+  "rows_scored": 20000,
+  "class_balance": {
+    "positives": 0,
+    "negatives": 20000
+  },
+  "best_threshold": {
+    "threshold": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "accuracy": 0.0,
+    "tn": 0.0,
+    "fp": 20000.0,
+    "fn": 0.0,
+    "tp": 0.0
+  },
+  "pr_auc": 0.0,
+  "roc_auc": NaN,
+  "latency": {
+    "count": 20000,
+    "mean_ms": 43.12400521503878,
+    "p50_ms": 42.476899980101734,
+    "p95_ms": 62.87785496679135,
+    "p99_ms": 69.80353408143856
+  },
+  "artifacts": {
+    "per_row_csv": "results\\benign_eval_logreg.csv",
+    "thresholds_csv": "results\\benign_eval_logreg.thresholds.csv",
+    "pr_csv": "results\\benign_eval_logreg.pr.csv",
+    "roc_csv": "results\\benign_eval_logreg.roc.csv"
+  }
+}

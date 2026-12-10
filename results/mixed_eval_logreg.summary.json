@@ -1,0 +1,40 @@
+{
+  "input_files": [
+    "Encoded/benign_test.csv",
+    "BS1_each_attack_csv/BS1_each_attack_csv/SYNFlood1.csv",
+    "BS1_each_attack_csv/BS1_each_attack_csv/UDPFlood1.csv"
+  ],
+  "model": "LogReg",
+  "rows_sent": 15000,
+  "rows_scored": 15000,
+  "class_balance": {
+    "positives": 3208,
+    "negatives": 11792
+  },
+  "best_threshold": {
+    "threshold": 0.9998316488095477,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "tn": 11792.0,
+    "fp": 0.0,
+    "fn": 0.0,
+    "tp": 3208.0
+  },
+  "pr_auc": 1.0,
+  "roc_auc": 1.0,
+  "latency": {
+    "count": 15000,
+    "mean_ms": 41.131884920302156,
+    "p50_ms": 40.50955001730472,
+    "p95_ms": 58.97837496595457,
+    "p99_ms": 67.1520230313763
+  },
+  "artifacts": {
+    "per_row_csv": "results\\mixed_eval_logreg.csv",
+    "thresholds_csv": "results\\mixed_eval_logreg.thresholds.csv",
+    "pr_csv": "results\\mixed_eval_logreg.pr.csv",
+    "roc_csv": "results\\mixed_eval_logreg.roc.csv"
+  }
+}

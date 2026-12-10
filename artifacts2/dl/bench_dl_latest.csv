@@ -1,0 +1,5 @@
+Model,Type,Features,Accuracy,F1_Weighted,Train_Time_s,Inference_ms_per_sample,Artifacts
+GRU_tiny,DL,108,1.0,1.0,370.59,0.017,artifacts2/dl/GRU_tiny.keras
+MLP,DL,108,0.999992,0.999992,15.43,0.001,artifacts2/dl/MLP.keras
+CNN1D,DL,108,0.999955,0.999955,22825.09,0.091,artifacts2/dl/CNN1D.keras
+CNN1D_lite,DL,108,0.973834,0.973821,83.44,0.003,artifacts2/dl/CNN1D_lite.keras

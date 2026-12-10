@@ -1,0 +1,32 @@
+# Datasets (download from IEEE DataPort; do not redistribute)
+*.zip
+*.csv
+!results/*.csv
+!artifacts2/**/bench_*.csv
+!artifacts2/ml/label_map.json
+Encoded/
+Combined/
+BS1_each_attack_csv/
+data/*.csv
+
+# Trained models (large; regenerate with the notebooks / train_xgb.py)
+*.joblib
+*.keras
+*.pkl
+*.h5
+
+# Large per-row replay outputs
+results/*_thresholds.csv
+results/*.thresholds.csv
+
+# Tool and system clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+catboost_info/
+*.log
+.env
+.venv/
+venv/
+.DS_Store
+Thumbs.db

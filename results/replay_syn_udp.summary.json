@@ -1,0 +1,39 @@
+{
+  "input_files": [
+    "BS1_each_attack_csv/BS1_each_attack_csv/SYNFlood1.csv",
+    "BS1_each_attack_csv/BS1_each_attack_csv/UDPFlood1.csv"
+  ],
+  "model": "LogReg",
+  "rows_sent": 10000,
+  "rows_scored": 9998,
+  "class_balance": {
+    "positives": 9998,
+    "negatives": 0
+  },
+  "best_threshold": {
+    "threshold": 0.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "tn": 0.0,
+    "fp": 0.0,
+    "fn": 0.0,
+    "tp": 9998.0
+  },
+  "pr_auc": 1.0,
+  "roc_auc": NaN,
+  "latency": {
+    "count": 9998,
+    "mean_ms": 43.10009493817174,
+    "p50_ms": 44.340150023344904,
+    "p95_ms": 56.441894971067086,
+    "p99_ms": 64.59342497400945
+  },
+  "artifacts": {
+    "per_row_csv": "results\\replay_syn_udp.csv",
+    "thresholds_csv": "results\\replay_syn_udp.thresholds.csv",
+    "pr_csv": "results\\replay_syn_udp.pr.csv",
+    "roc_csv": "results\\replay_syn_udp.roc.csv"
+  }
+}

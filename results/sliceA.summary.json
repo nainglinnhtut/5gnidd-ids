@@ -1,0 +1,38 @@
+{
+  "input_files": [
+    "Encoded/Encoded.csv"
+  ],
+  "model": "XGB_new",
+  "rows_sent": 20000,
+  "rows_scored": 19998,
+  "class_balance": {
+    "positives": 17815,
+    "negatives": 2183
+  },
+  "best_threshold": {
+    "threshold": 0.9999980926513672,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "tn": 2183.0,
+    "fp": 0.0,
+    "fn": 0.0,
+    "tp": 17815.0
+  },
+  "pr_auc": 1.0,
+  "roc_auc": 1.0,
+  "latency": {
+    "count": 19998,
+    "mean_ms": 39.652197214670046,
+    "p50_ms": 30.58395005064085,
+    "p95_ms": 52.467904979130246,
+    "p99_ms": 63.30385095090605
+  },
+  "artifacts": {
+    "per_row_csv": "results\\sliceA.csv",
+    "thresholds_csv": "results\\sliceA.thresholds.csv",
+    "pr_csv": "results\\sliceA.pr.csv",
+    "roc_csv": "results\\sliceA.roc.csv"
+  }
+}
