@@ -8,12 +8,25 @@ This repository contains an end-to-end pipeline for machine-learning intrusion d
 model benchmarking under a single-CPU configuration, a FastAPI inference service, traffic replay
 against the live API, batch monitoring and a simple drift check.
 
+> **⚠️ Important note on the reported scores (added December 2026)**
+>
+> After the dissertation was submitted, I found that the benchmark included two **label-derived
+> columns as input features**: `Attack Type` and `Attack Tool`. Both take the value `Benign` exactly
+> when the label is `Benign`, so they reveal the answer to the model. The row index (`Unnamed: 0`)
+> and the Argus sequence number (`Seq`) were also kept and may leak capture order.
+>
+> **The near-perfect scores below are therefore not valid measures of detection performance.**
+> The engineering parts of the project (API serving, replay, monitoring and drift tooling) are
+> unaffected. A leak-free re-evaluation is in progress and will replace the table below.
+> See [Label leakage](#label-leakage) for details.
+
 ## Why this project
 
-Most published results on 5G intrusion datasets report near-perfect accuracy from offline train/test
-splits. This project asks a more operational question: **what happens when the model is deployed as a
+Many published results on 5G intrusion datasets report near-perfect accuracy from offline train/test
+splits. This project asks a more operational question: **what happens when a model is deployed as a
 service on modest hardware and fed traffic replayed from captures, and how would an operator notice
-that the traffic has changed?**
+that the traffic has changed?** The leakage found afterwards (see below) is itself a reminder of why
+near-perfect offline scores deserve suspicion.
 
 ## Pipeline
 
@@ -55,10 +68,12 @@ drift_psi.py (PSI / KS between replay slices)
 | `results/` | Summary JSON files, monitoring logs and figures |
 | `artifacts2/**/bench_*.csv` | Benchmark logs (trained models are not committed) |
 
-## Results (offline benchmark)
+## Results as originally reported (affected by label leakage)
 
 Random stratified 80/20 split of the encoded dataset; single-CPU configuration
 (`n_jobs=1`, TensorFlow intra/inter-op threads = 1, BLAS/OpenMP threads = 1 for AutoML).
+**Accuracy and F1 in this table are inflated by label leakage and should not be cited.**
+Training and inference times remain indicative of relative model cost.
 
 | Model | Type | Features | Accuracy | F1 (weighted) | Train time (s) | Inference (ms/sample) |
 |:--|:--|--:|--:|--:|--:|--:|
@@ -75,30 +90,45 @@ Random stratified 80/20 split of the encoded dataset; single-CPU configuration
 | KNN | ML | 95 | 0.999910 | 0.999910 | 10.96 | 4.808 |
 | 1D-CNN (lite) | DL | 108 | 0.973834 | 0.973821 | 83.44 | 0.003 |
 
-DL models use 108 inputs after one-hot encoding; ML models use 95.
+The 95 ML features and 108 DL inputs (after one-hot encoding) include the leaking columns.
 
-**Served through the API** (XGBoost, 10,000 replayed rows, benign test set plus a SYN flood capture):
-F1 = 1.0, PR-AUC = 1.0, end-to-end request latency p50 ≈ 43 ms, p95 ≈ 62 ms, p99 ≈ 65 ms
-(HTTP round trip on a laptop, one row per request).
+**Serving performance** (XGBoost through the API, 10,000 replayed rows): end-to-end request
+latency p50 ≈ 43 ms, p95 ≈ 62 ms, p99 ≈ 65 ms (HTTP round trip on a laptop, one row per request).
+These latency figures are not affected by the leakage.
+
+## Label leakage
+
+| Column | Problem |
+|---|---|
+| `Attack Type` | `Benign` for every benign row and an attack name for every malicious row: a copy of the label |
+| `Attack Tool` | `Benign` for every benign row and `Nmap` / `Hping3` / etc. for malicious rows: a copy of the label |
+| `Unnamed: 0` | Row index; rows are grouped by capture, so it can reveal the class |
+| `Seq` | Argus sequence number; follows capture order, a likely leak |
+
+**Cause:** the training notebooks dropped only `Label` before training (`X = df.drop(columns=["Label"])`).
+Both label-derived columns were then one-hot encoded and used as features.
+
+**Fix (in progress):** drop all four columns, re-run the benchmark, and check for constant columns
+and duplicate rows across train and test. Leak-free results will replace the table above.
 
 ## What the drift check shows (and what it does not)
 
 `drift_psi.py` compares the distribution of the model's output probabilities between two replay runs.
 Between slice A (≈89% attack rows) and slice B (≈54% attack rows), the PSI on predicted probabilities
-was **≈ 2.90**, far above the common 0.25 alarm level, while detection stayed perfect on both slices
-(F1 = 1.0).
+was **≈ 2.90**, far above the common 0.25 alarm level, while F1 stayed at 1.0 on both slices.
 
-So the large PSI reflects a **change in the traffic mix** (attack prevalence), not a failure of the
-model. This is the main lesson of the project: an output-distribution monitor raises the alarm in
-both cases, so on its own it cannot tell a harmless shift in traffic mix from real model degradation.
-Separating the two, for example with feature-level drift tests, label-free performance estimates or
-per-class monitoring, is the next step.
+The large PSI reflects a **change in the traffic mix** (attack prevalence), not a failure of the
+model. Because of the leakage, the perfect F1 on both slices should also be re-checked with the
+leak-free models. The general lesson still holds: an output-distribution monitor raises the alarm
+both when the traffic mix changes and when a model degrades, so on its own it cannot tell the two
+apart. Separating them, for example with feature-level drift tests, label-free performance
+estimates or per-class monitoring, is the next step.
 
 ## Limitations
 
-- Near-perfect scores come from a random split of one dataset. Flows from the same capture can appear
-  in both train and test, so these numbers are likely optimistic. Cross-capture and cross-dataset
-  evaluation is future work.
+- **Label leakage**, as described above.
+- Random split of one dataset: flows from the same capture can appear in both train and test.
+  Cross-capture and cross-dataset evaluation is future work.
 - Replay sends recorded flow features, not live packets; real-time flow extraction is not included.
 - Latency is measured on a single laptop and includes HTTP overhead.
 
@@ -136,4 +166,4 @@ streamlit run streamlit_app.py
 
 ## Author
 
-Naing Linn Htut, Dublin, Ireland · [LinkedIn](https://www.linkedin.com/in/REPLACE_ME)
+Naing Linn Htut, Dublin, Ireland · [LinkedIn](linkedin.com/in/nainglinnhtut)
